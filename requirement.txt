@@ -40,3 +40,20 @@ kubectl get pods -n dev                   -> front-dev, back-dev
 kubectl get pods -n prod                  -> front-prod, back-prod
 kubectl get pods -n dev -l app=frontend   -> front-dev
 kubectl get pods -n prod -l app=backend   -> back-prod
+
+>>If needed (Ubuntu prerequisites: git, Docker, kubectl, Minikube):
+
+sudo apt update
+sudo apt install -y git docker.io curl
+sudo systemctl enable --now docker
+sudo usermod -aG docker $USER && newgrp docker
+
+curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
+sudo install -o root -g root -m 0755 kubectl /usr/local/bin/kubectl
+rm -f kubectl
+
+curl -LO https://github.com/kubernetes/minikube/releases/latest/download/minikube-linux-amd64
+sudo install minikube-linux-amd64 /usr/local/bin/minikube
+rm -f minikube-linux-amd64
+
+minikube start --driver=docker
