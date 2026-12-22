@@ -1,0 +1,42 @@
+cat /dev/null > ~/.bash_history && history -c && unset HISTFILE && exit
+
+09/
+├── namespaces.yaml
+├── pods.yaml
+└── requirement.txt
+
+>>Program 9: Organize Kubernetes pods using labels and namespaces
+
+>>Step 1: Clone the repository and enter the project folder
+
+git clone https://github.com/rizwan-k-a/09.git
+cd 09
+
+>>Step 2: Start Minikube
+
+minikube start
+minikube status
+
+>>Step 3: Apply namespaces and pods (namespaces first, then pods)
+
+kubectl apply -f namespaces.yaml
+kubectl apply -f pods.yaml
+
+>>Step 4: Verify pods by namespace
+
+kubectl get namespaces
+kubectl get pods -n dev
+kubectl get pods -n prod
+
+>>Step 5: Filter pods by label
+
+kubectl get pods -n dev -l app=frontend
+kubectl get pods -n prod -l app=backend
+kubectl get pods --all-namespaces --show-labels
+
+>>Expected Output:
+
+kubectl get pods -n dev                   -> front-dev, back-dev
+kubectl get pods -n prod                  -> front-prod, back-prod
+kubectl get pods -n dev -l app=frontend   -> front-dev
+kubectl get pods -n prod -l app=backend   -> back-prod
